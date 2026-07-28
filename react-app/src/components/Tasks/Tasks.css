@@ -1,0 +1,109 @@
+.tasks{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 0;
+}
+.add-task{
+    display: flex;
+}
+.input-text{
+    flex-grow: 1;
+    outline: none;
+    border:  none;
+    background-color: var(--background-color);
+    height: 30px;
+    border-radius: 14px;
+    padding: 0 10px;
+}
+
+
+.button{
+    background-color: white;
+    border: 1px grey solid;
+    border-radius: 14px;
+    width: fit-content;
+    cursor: pointer;
+    height: 30px;
+    padding: 0 15px;
+}
+
+.button:hover{
+    opacity: 0.5;
+}
+
+.buttons {
+    display:  flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.task__active{
+    background-color: black;
+    color:  white;
+}
+.add-task__button{
+    height: 30px;
+    width:  30px;
+    padding: 0;
+    border-radius: 10px;
+}
+
+.taskrow{
+    display: flex;
+    gap: 5px;
+    background-color: white;
+    border: 1px solid grey;
+    border-radius: 14px;
+    padding: 0  10px;
+    height: 40px;
+    
+    align-items: center;
+}
+
+.taskrow:hover,
+.taskrow:hover * {
+    background-color: #EFF6FF;
+}
+
+.task__icon {
+    width: 17px;
+    height: 17px;
+    opacity: 0.4;
+}
+
+.task__text{
+    outline: none;
+    border:  none;
+    flex-grow: 1;
+    
+}
+.delete-button, 
+.edit-button{
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 2px;
+}
+
+.checkbox input {
+    display: none;
+}
+
+.checkbox {
+    display: flex;
+    justify-content: center;
+    align-items:  center;
+}
+
+.notification {
+    display:  flex;
+    gap: 10px;
+    position:  fixed;
+    right: 30px;
+    bottom: 30px;
+    background-color: white;
+    border: 1px solid grey;
+    padding: 10px;
+    border-radius: 14px;
+}

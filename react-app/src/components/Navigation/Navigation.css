@@ -1,0 +1,48 @@
+:root{
+    --background-color: #ECECF0;
+}
+
+.wrapper {
+    background-color: #F9FAFB;
+}
+.header{
+    text-align: center;
+    font-size: 18px;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+}
+.tabs__list{
+    display: flex;
+    list-style-type: none;
+    gap: 10px;
+    background-color: #ECECF0;
+    width: fit-content;
+    justify-content: space-between;
+    padding: 0;
+    margin: 0;
+    border: 3px solid #ECECF0;
+    border-radius: 14px;
+    height: 35px;
+}
+
+.tabs__item {
+    background-color: #ECECF0;
+    border-radius: 14px;
+    padding: 0 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items:  center;
+    width: 100px;
+}
+
+.tabs__item:hover{
+    background-color: rgb(255, 255, 255,0.5);
+}
+
+.active {
+    background-color: white;
+}

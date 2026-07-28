@@ -1,0 +1,168 @@
+ import { useState } from 'react'
+import './Tasks.css'
+import DeleteIcon from '../../icons/delete.svg'
+import EditIcon from '../../icons/edit.svg'
+import SaveIcon from '../../icons/save.svg'
+import CheckboxTrueIcon from '../../icons/checkbox-true.svg'
+import CheckboxFalseIcon from '../../icons/checkbox-false.svg'
+import TaskCreatedIcon from '../../icons/taskCreated.svg'
+ 
+ export default function Tasks(){
+    const[task,setTask] = useState('')
+    const [tasks, setTasks] = useState([])
+    const [editingTaskId, setEditingTaskId] = useState(null);
+    const [filter,setFilter] = useState('')
+    const [notification, setNotification] = useState('')
+
+    function handleChange(e){
+        // console.log(e.target.value)
+        setTask(e.target.value)
+    }
+
+    function addTask(){
+        const newTask = {
+            id: Date.now(),
+            title: task,
+            completed: false
+        }
+        setTasks([...tasks, newTask])
+        setTask('')
+        setNotification('Задача создана')
+
+        setTimeout(() => {
+            setNotification('')
+        }, 3000);
+    }
+
+    function checkTask(id){
+        setTasks(prevTasks => 
+                prevTasks.map(task => 
+                    task.id === id 
+                        ? {...task, completed: !task.completed}
+                        : task
+                )
+        )
+
+    }
+    function deleteTask(id){                
+        setTasks(prevTasks => 
+            prevTasks.filter(task => task.id !== id)
+        )
+        setNotification('Задача удалена')
+        setTimeout(() => {
+            setNotification('')
+        }, 3000);
+    }
+
+    function editTask(id){
+
+        setEditingTaskId(prevId => {
+            if (prevId === id) {
+                setNotification('Задача обновлена')
+                setTimeout(() => {
+                    setNotification('')
+                }, 3000);
+                return null
+            } else {
+                return id
+            } 
+        }
+        )
+
+
+            
+    }
+
+
+
+    function changeTask(id, e){
+        setTasks(prevTasks => 
+            prevTasks.map(task => 
+                task.id === id 
+                    ? {...task, title: e.target.value}
+                    : task
+            )
+        )
+    }
+
+    const visibleTasks = tasks.filter(task => {
+            if(filter === 'completed') {
+                return task.completed
+            }
+
+            if (filter === 'active'){
+                return !task.completed
+            }
+
+            return true;
+        }
+        
+    )
+
+    return (
+        <div className='tasks'>
+            <div>Задачи</div>
+            <div className='add-task'>
+                <input type="text" placeholder="добавить новую задачу" className="input-text" onChange={handleChange} value={task}/>
+                <button className='add-task__button button task__active'
+                        onClick={addTask}>
+                        +
+                </button>
+            </div>
+            <div className='buttons'>
+                <button className='button task__active'
+                    onClick={()=> setFilter('all')}>Все</button>
+                <button className='button'
+                    onClick={()=>setFilter('active')}>Активные</button>
+                <button className='button'
+                    onClick={()=> setFilter('completed')}>Выполненные</button>
+            </div>
+            
+            {tasks.length !== 0 ? visibleTasks.map(task => {
+                return <div className='taskrow' key={task.id}>
+                            <label className='checkbox'>
+                                <input type="checkbox" 
+                                    checked={task.completed}
+                                    onChange={()=>checkTask(task.id)}
+                                />
+                                {task.completed 
+                                    ? <img src={CheckboxTrueIcon} alt="" />
+                                    : <img src={CheckboxFalseIcon} alt="" /> 
+                                }
+                            </label>
+                            <input
+                                type="text"
+                                value={task.title}
+                                readOnly={editingTaskId !== task.id}
+                                onChange={(e)=>changeTask(task.id, e)}
+                                className='task__text'
+                                style={task.completed ? {color: 'lightgrey'} : {color: 'black'}}
+                            />
+                            <button
+                                onClick={()=>editTask(task.id)}
+                                className='button edit-button'
+                            >
+                                {editingTaskId === task.id 
+                                    ? <img src={SaveIcon} className='task__icon'/>
+                                    : <img src={EditIcon}/>
+                                } 
+                            </button>
+                            <button
+                                onClick={()=>deleteTask(task.id)}
+                                className='button delete-button'
+                            >
+                                <img src={DeleteIcon} alt="" />
+                            </button>
+                       </div>
+            }) :
+            <p>Нет задач</p>}
+
+            {notification && (
+                <div className='notification'>
+                    <img src={TaskCreatedIcon} alt="" />
+                    <div>{notification}</div>
+                </div>
+            )}
+        </div>
+    )
+}
