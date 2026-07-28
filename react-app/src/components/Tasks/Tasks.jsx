@@ -1,4 +1,4 @@
- import { useState } from 'react'
+ import { useEffect, useState } from 'react'
 import './Tasks.css'
 import DeleteIcon from '../../icons/delete.svg'
 import EditIcon from '../../icons/edit.svg'
@@ -9,10 +9,19 @@ import TaskCreatedIcon from '../../icons/taskCreated.svg'
  
  export default function Tasks(){
     const[task,setTask] = useState('')
-    const [tasks, setTasks] = useState([])
+    const [tasks, setTasks] = useState(()=>{
+        const savedTasks = localStorage.getItem('tasks');
+        return savedTasks 
+            ? JSON.parse(savedTasks)
+            : [];
+    })
     const [editingTaskId, setEditingTaskId] = useState(null);
     const [filter,setFilter] = useState('')
     const [notification, setNotification] = useState('')
+
+    useEffect(()=> {
+        localStorage.setItem('tasks', JSON.stringify(tasks))
+    }, [tasks])
 
     function handleChange(e){
         // console.log(e.target.value)
@@ -103,7 +112,7 @@ import TaskCreatedIcon from '../../icons/taskCreated.svg'
         <div className='tasks'>
             <div>Задачи</div>
             <div className='add-task'>
-                <input type="text" placeholder="добавить новую задачу" className="input-text" onChange={handleChange} value={task}/>
+                <input type="text" placeholder="Добавить новую задачу..." className="input-text" onChange={handleChange} value={task}/>
                 <button className='add-task__button button task__active'
                         onClick={addTask}>
                         +
