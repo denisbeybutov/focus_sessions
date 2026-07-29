@@ -1,13 +1,111 @@
 import './Navigation.css'
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import TasksIcon from '../../icons/tasks.svg'
 import FocusIcon from '../../icons/focus.svg'
 import StatisticsIcon from '../../icons/statistics.svg'
 import SettingsIcon from '../../icons/settings.svg'
 import Tasks from '../Tasks/Tasks'
+import Focus from '../Focus/Focus'
+
+export const time = 7
+export const shortBreakTime = 3
+export const longBreakTime = 5
 
 export default function Navigation(){
-    const [activeTab, setActiveTab] = useState(1);
+    const [selectedTaskId, setSelectedTaskId] = useState(null)
+    const [timeLeft, setTimeLeft] = useState(time)
+    const [isRunning, setIsRunning] = useState(false)
+    const [phase, setPhase] = useState('focus')
+
+
+    
+    const [activeTab, setActiveTab] = useState(2);
+    const [tasks, setTasks] = useState(()=>{
+        const savedTasks = localStorage.getItem('tasks');
+        return savedTasks 
+            ? JSON.parse(savedTasks)
+            : [];
+    })
+
+    function finishPhase (){
+        if (phase === 'focus') {
+            const selectedTask = tasks.find(
+                task => task.id === selectedTaskId
+            )
+    
+            const nextSessionCount =
+                (selectedTask?.sessionsCompleted ?? 0) + 1
+    
+            completeSession()
+    
+            if (nextSessionCount % 4 === 0) {
+                setPhase('longBreak')
+                setTimeLeft(longBreakTime)
+            } else {
+                setPhase('shortBreak')
+                setTimeLeft(shortBreakTime)
+            }
+    
+            return
+        }
+
+        if(phase ==='shortBreak'){
+            setPhase('focus')
+            setTimeLeft(time)
+            return
+        }
+
+        if(phase ==='longBreak'){
+            setPhase('focus')
+            setTimeLeft(time)
+        }
+    }
+    useEffect(()=>{
+        if(!isRunning) return;
+
+        const timer = setInterval(() => {
+            setTimeLeft(prevTimer => {
+                if(prevTimer <= 1) {
+                    
+                    
+                    
+                    return 0;
+                }
+                
+                return prevTimer -1
+            })
+        }, 1000);
+
+        return ()=>{
+            clearInterval(timer)
+        }
+
+    },[isRunning])
+
+    useEffect(() => {
+        if (timeLeft !== 0 || !isRunning) return 
+         
+            finishPhase()
+        
+    }, [timeLeft, isRunning])
+
+    function completeSession(){
+        setTasks(prevTasks =>
+            prevTasks.map(task =>
+                task.id === selectedTaskId
+                    ? {
+                        ...task,
+                        sessionsCompleted: task.sessionsCompleted + 1
+                    }
+                    : task
+            )
+        )
+    }
+
+    useEffect(()=> {
+        localStorage.setItem('tasks', JSON.stringify(tasks))
+        // console.log(tasks)
+    }, [tasks])
 
     function handleClick(e){
         const tab = e.target.closest('[data-tab]');
@@ -32,7 +130,15 @@ export default function Navigation(){
                 </li>
             </ul>
 
-            {activeTab === 1 && <Tasks/>}
+            {activeTab === 1 && <Tasks tasks={tasks} setTasks={setTasks}/>}
+            {activeTab === 2 && <Focus tasks={tasks} setTasks={setTasks}
+                timeLeft={timeLeft}
+                setTimeLeft={setTimeLeft}
+                isRunning={isRunning}
+                setIsRunning={setIsRunning}
+                selectedTaskId={selectedTaskId}
+                setSelectedTaskId={setSelectedTaskId}
+                phase={phase}/>}
 
         </div>
     )

@@ -8,23 +8,15 @@ import CheckboxFalseIcon from '../../icons/checkbox-false.svg'
 import TaskCreatedIcon from '../../icons/taskCreated.svg'
 import EditTaskModal from '../EditTaskModal/EditTaskModal'
  
- export default function Tasks(){
+ export default function Tasks({tasks, setTasks}){
     const[task,setTask] = useState('')
-    const [tasks, setTasks] = useState(()=>{
-        const savedTasks = localStorage.getItem('tasks');
-        return savedTasks 
-            ? JSON.parse(savedTasks)
-            : [];
-    })
+    
     const [editingTaskId, setEditingTaskId] = useState(null);
     const [filter,setFilter] = useState('')
     const [notification, setNotification] = useState('')
     const [editingTask, setEditingTask] = useState(null)
 
-    useEffect(()=> {
-        localStorage.setItem('tasks', JSON.stringify(tasks))
-        // console.log(tasks)
-    }, [tasks])
+ 
 
     function handleChange(e){
         // console.log(e.target.value)
@@ -36,7 +28,8 @@ import EditTaskModal from '../EditTaskModal/EditTaskModal'
             id: Date.now(),
             title: task,
             completed: false,
-            description: ''
+            description: '',
+            sessionsCompleted: 0
         }
         setTasks([...tasks, newTask])
         setTask('')
@@ -188,6 +181,8 @@ import EditTaskModal from '../EditTaskModal/EditTaskModal'
                                         {task.description}
                                     </div>
                                 )}
+
+                                {task.sessionsCompleted} сессий
                             </div>    
                             
 
