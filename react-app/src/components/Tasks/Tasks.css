@@ -74,7 +74,7 @@
 .task__text{
     outline: none;
     border:  none;
-    flex-grow: 1;
+    width: 100%;
     
 }
 .delete-button, 
@@ -106,4 +106,13 @@
     border: 1px solid grey;
     padding: 10px;
     border-radius: 14px;
+}
+
+.task__text-dsecription{
+    flex-grow: 1;
+}
+
+.task__description {
+    font-size: 15px;
+    opacity: .5;    
 }

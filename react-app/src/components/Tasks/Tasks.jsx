@@ -6,6 +6,7 @@ import SaveIcon from '../../icons/save.svg'
 import CheckboxTrueIcon from '../../icons/checkbox-true.svg'
 import CheckboxFalseIcon from '../../icons/checkbox-false.svg'
 import TaskCreatedIcon from '../../icons/taskCreated.svg'
+import EditTaskModal from '../EditTaskModal/EditTaskModal'
  
  export default function Tasks(){
     const[task,setTask] = useState('')
@@ -18,9 +19,11 @@ import TaskCreatedIcon from '../../icons/taskCreated.svg'
     const [editingTaskId, setEditingTaskId] = useState(null);
     const [filter,setFilter] = useState('')
     const [notification, setNotification] = useState('')
+    const [editingTask, setEditingTask] = useState(null)
 
     useEffect(()=> {
         localStorage.setItem('tasks', JSON.stringify(tasks))
+        // console.log(tasks)
     }, [tasks])
 
     function handleChange(e){
@@ -32,7 +35,8 @@ import TaskCreatedIcon from '../../icons/taskCreated.svg'
         const newTask = {
             id: Date.now(),
             title: task,
-            completed: false
+            completed: false,
+            description: ''
         }
         setTasks([...tasks, newTask])
         setTask('')
@@ -41,6 +45,7 @@ import TaskCreatedIcon from '../../icons/taskCreated.svg'
         setTimeout(() => {
             setNotification('')
         }, 3000);
+        
     }
 
     function checkTask(id){
@@ -65,23 +70,48 @@ import TaskCreatedIcon from '../../icons/taskCreated.svg'
 
     function editTask(id){
 
-        setEditingTaskId(prevId => {
-            if (prevId === id) {
-                setNotification('Задача обновлена')
-                setTimeout(() => {
-                    setNotification('')
-                }, 3000);
-                return null
-            } else {
-                return id
-            } 
-        }
-        )
+        // setEditingTaskId(prevId => {
+        //     if (prevId === id) {
+        //         setNotification('Задача обновлена')
+        //         setTimeout(() => {
+        //             setNotification('')
+        //         }, 3000);
+        //         return null
+        //     } else {
+        //         return id
+        //     } 
+        // }
+        // )
 
+        const task = tasks.find(task => task.id === id)
+        setEditingTask(task)
 
             
     }
 
+    function closeModal(){
+        setEditingTask(null)
+        
+    }
+
+    function saveTask(id,title, description){
+        setTasks(prevTasks => 
+            prevTasks.map(task => 
+                task.id === id 
+                    ? {
+                        ...task,
+                        title,
+                        description
+                    } 
+                    : task
+            )
+        )
+        setEditingTask(null)
+        setNotification('Задача обновлена')
+                setTimeout(() => {
+                    setNotification('')
+                }, 3000);
+    }
 
 
     function changeTask(id, e){
@@ -129,6 +159,7 @@ import TaskCreatedIcon from '../../icons/taskCreated.svg'
             
             {tasks.length !== 0 ? visibleTasks.map(task => {
                 return <div className='taskrow' key={task.id}>
+
                             <label className='checkbox'>
                                 <input type="checkbox" 
                                     checked={task.completed}
@@ -139,29 +170,41 @@ import TaskCreatedIcon from '../../icons/taskCreated.svg'
                                     : <img src={CheckboxFalseIcon} alt="" /> 
                                 }
                             </label>
-                            <input
-                                type="text"
-                                value={task.title}
-                                readOnly={editingTaskId !== task.id}
-                                onChange={(e)=>changeTask(task.id, e)}
-                                className='task__text'
-                                style={task.completed ? {color: 'lightgrey'} : {color: 'black'}}
-                            />
+
+                            <div className='task__text-dsecription'
+                                 style={task.completed ? {color: 'lightgrey'} : {color: 'black'}}    
+                            >
+                                <div
+                                    onChange={(e)=>changeTask(task.id, e)}
+                                    className='task__text'
+                                >
+                                    {task.title}                                    
+                                                                            
+                                </div>
+                                    
+                                
+                                {task.description && (
+                                    <div className='task__description'>
+                                        {task.description}
+                                    </div>
+                                )}
+                            </div>    
+                            
+
                             <button
                                 onClick={()=>editTask(task.id)}
                                 className='button edit-button'
                             >
-                                {editingTaskId === task.id 
-                                    ? <img src={SaveIcon} className='task__icon'/>
-                                    : <img src={EditIcon}/>
-                                } 
+                                <img src={EditIcon}/>
                             </button>
+
                             <button
                                 onClick={()=>deleteTask(task.id)}
                                 className='button delete-button'
                             >
                                 <img src={DeleteIcon} alt="" />
                             </button>
+
                        </div>
             }) :
             <p>Нет задач</p>}
@@ -172,6 +215,15 @@ import TaskCreatedIcon from '../../icons/taskCreated.svg'
                     <div>{notification}</div>
                 </div>
             )}
+
+            {editingTask && (
+                <EditTaskModal
+                    task={editingTask}
+                    onClose={closeModal}
+                    onSave={saveTask}
+                />
+            )}
+
         </div>
     )
 }
