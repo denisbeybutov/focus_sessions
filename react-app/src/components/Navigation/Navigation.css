@@ -4,6 +4,10 @@
 
 .wrapper {
     background-color: #F9FAFB;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 .header{
     text-align: center;

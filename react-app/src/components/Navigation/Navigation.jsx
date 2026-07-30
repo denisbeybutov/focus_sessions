@@ -6,12 +6,20 @@ import StatisticsIcon from '../../icons/statistics.svg'
 import SettingsIcon from '../../icons/settings.svg'
 import Tasks from '../Tasks/Tasks'
 import Focus from '../Focus/Focus'
+import Statistics from '../Statistics/Statistics'
 
 export const time = 7
 export const shortBreakTime = 3
 export const longBreakTime = 5
 
 export default function Navigation(){
+    const [history, setHistory] = useState(()=> {
+        const savedHistory = localStorage.getItem('history')
+        return savedHistory
+            ? JSON.parse(savedHistory)
+            : []
+    })
+
     const [selectedTaskId, setSelectedTaskId] = useState(null)
     const [timeLeft, setTimeLeft] = useState(time)
     const [isRunning, setIsRunning] = useState(false)
@@ -19,7 +27,7 @@ export default function Navigation(){
 
 
     
-    const [activeTab, setActiveTab] = useState(2);
+    const [activeTab, setActiveTab] = useState(3);
     const [tasks, setTasks] = useState(()=>{
         const savedTasks = localStorage.getItem('tasks');
         return savedTasks 
@@ -36,7 +44,7 @@ export default function Navigation(){
             const nextSessionCount =
                 (selectedTask?.sessionsCompleted ?? 0) + 1
     
-            completeSession()
+            completeSession(selectedTask)
     
             if (nextSessionCount % 4 === 0) {
                 setPhase('longBreak')
@@ -89,7 +97,7 @@ export default function Navigation(){
         
     }, [timeLeft, isRunning])
 
-    function completeSession(){
+    function completeSession(selectedTask){
         setTasks(prevTasks =>
             prevTasks.map(task =>
                 task.id === selectedTaskId
@@ -100,12 +108,30 @@ export default function Navigation(){
                     : task
             )
         )
+
+        setHistory(prevHistory => [
+            ...prevHistory,
+            {
+                id: Date.now(),
+                taskId: selectedTask.id,
+                taskTitle: selectedTask.title,
+                finishedTime: new Date().toISOString(),
+                duration: time,
+                type: 'focus'
+            }
+        ]
+
+        )
     }
 
     useEffect(()=> {
         localStorage.setItem('tasks', JSON.stringify(tasks))
         // console.log(tasks)
     }, [tasks])
+
+    useEffect(()=>{
+        localStorage.setItem('history', JSON.stringify(history))
+    },[history])
 
     function handleClick(e){
         const tab = e.target.closest('[data-tab]');
@@ -139,7 +165,7 @@ export default function Navigation(){
                 selectedTaskId={selectedTaskId}
                 setSelectedTaskId={setSelectedTaskId}
                 phase={phase}/>}
-
+            {activeTab === 3 && <Statistics tasks={tasks} history={history}/>}
         </div>
     )
 }
