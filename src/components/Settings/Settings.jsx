@@ -60,7 +60,7 @@ export default function Settings({
     return (
         <div className='settings'>
             <div>Настройки</div>
-            <div>Длительность (секунды)</div>
+            <div>Длительность (секунды sec)</div>
             
             <div className="duration">
                 <div>
