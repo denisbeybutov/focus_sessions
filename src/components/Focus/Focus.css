@@ -1,0 +1,25 @@
+.focus{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.focus__timer {
+    font-size: 40px;
+}
+
+.focus__select{
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.focus__buttons{
+    display: flex;
+    gap: 10px;
+}
