@@ -9,10 +9,6 @@ import Focus from '../Focus/Focus'
 import Statistics from '../Statistics/Statistics'
 import Settings from '../Settings/Settings'
 
-// export const time = 7
-// export const shortBreakTime = 3
-// export const longBreakTime = 5
-// export const countOfSessionBeforeLongBreak = 4
 
 export default function Navigation(){
 
@@ -30,19 +26,6 @@ export default function Navigation(){
                 autoStartFocus: false,
             }
     })
-    // const [autoStartBreak, setAutoStartBreak] = useState(false)
-    // const [autoStartFocus, setAutoStartFocus] = useState(false)
-
-    // const [shortBreakTime, setShortBreakTime] = useState(3)
-    // const [longBreakTime, setLongBreakTime] = useState(5)
-    // const [countOfSessionBeforeLongBreak, setCountOfSessionBeforeLongBreak] = useState(4)
-
-    // const [time,setTime] = useState(()=>{
-    //     const savedTime = localStorage.getItem('time')
-    //     return savedTime 
-    //         ? JSON.parse(savedTime)
-    //         : 7
-    // })
 
     useEffect(()=>{
         setTimeLeft(settings.time)
@@ -87,16 +70,16 @@ export default function Navigation(){
             completeSession(selectedTask)
             
             // определяем следующий перерыв - короткий или длинный
-            if (nextSessionCount % countOfSessionBeforeLongBreak === 0) {
+            if (nextSessionCount % settings.countOfSessionBeforeLongBreak === 0) {
                 setPhase('longBreak')
-                setTimeLeft(longBreakTime)
+                setTimeLeft(settings.longBreakTime)
             } else {
                 setPhase('shortBreak')
-                setTimeLeft(shortBreakTime)
+                setTimeLeft(settings.shortBreakTime)
             }
 
             // автостарт перерыва
-            if(autoStartBreak) {
+            if(settings.autoStartBreak) {
                 setIsRunning(true)
             } else {
                 setIsRunning(false)
@@ -108,10 +91,10 @@ export default function Navigation(){
         // закончился котороткий перерыв
         if(phase ==='shortBreak'){
             setPhase('focus')
-            setTimeLeft(time)
+            setTimeLeft(settings.time)
 
             // автостарт фокус-сессии
-            if(autoStartFocus){
+            if(settings.autoStartFocus){
                 setIsRunning(true)
             } else {
                 setIsRunning(false)
@@ -122,10 +105,10 @@ export default function Navigation(){
         // закончился длинный перерыва
         if(phase ==='longBreak'){
             setPhase('focus')
-            setTimeLeft(time)
+            setTimeLeft(settings.time)
 
             // автостарт фокус-сессии
-            if(autoStartFocus){
+            if(settings.autoStartFocus){
                 setIsRunning(true)
             } else {
                 setIsRunning(false)
@@ -180,7 +163,7 @@ export default function Navigation(){
                 taskId: selectedTask.id,
                 taskTitle: selectedTask.title,
                 finishedTime: new Date().toISOString(),
-                duration: time,
+                duration: settings.time,
                 type: 'focus'
             }
         ]
@@ -236,17 +219,6 @@ export default function Navigation(){
             {activeTab === 4 && <Settings 
                 settings={settings}
                 setSettings={setSettings}
-                // time={time} setTime={setTime}
-                // shortBreakTime={shortBreakTime}
-                // setShortBreakTime={setShortBreakTime}
-                // longBreakTime={longBreakTime}
-                // setLongBreakTime={setLongBreakTime}
-                // countOfSessionBeforeLongBreak={countOfSessionBeforeLongBreak}
-                // setCountOfSessionBeforeLongBreak={setCountOfSessionBeforeLongBreak}
-                // autoStartBreak={autoStartBreak}
-                // setAutoStartBreak={setAutoStartBreak}
-                // autoStartFocus={autoStartFocus}
-                // setAutoStartFocus={setAutoStartFocus}
             />}
         </div>
     )

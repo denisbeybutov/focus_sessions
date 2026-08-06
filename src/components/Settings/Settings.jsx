@@ -8,18 +8,7 @@ import TaskCreatedIcon from '../../icons/taskCreated.svg'
 export default function Settings({
     settings,
     setSettings,
-    time,
-    setTime,
-    shortBreakTime,
-    setShortBreakTime,
-    longBreakTime,
-    setLongBreakTime, 
-    countOfSessionBeforeLongBreak, 
-    setCountOfSessionBeforeLongBreak,
-    autoStartBreak,
-    setAutoStartBreak,
-    autoStartFocus,
-    setAutoStartFocus
+    
  }){
 
     const [notification,setNotification] = useState(null)
