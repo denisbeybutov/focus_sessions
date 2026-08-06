@@ -1,10 +1,13 @@
 
 import './Settings.css'
-import PrimitiveButton from '../../icons/PrimitiveButton.svg'
-import { useState } from 'react'
+import toggleOn from '../../icons/toggleOn.svg'
+import toggleOff from '../../icons/toggleOff.svg'
+import { useEffect, useState } from 'react'
 import TaskCreatedIcon from '../../icons/taskCreated.svg'
 
 export default function Settings({
+    settings,
+    setSettings,
     time,
     setTime,
     shortBreakTime,
@@ -29,74 +32,109 @@ export default function Settings({
     }
 
     function changeTime(e){
-        setTime(Number(e.target.value))
+        setSettings(prev => ({
+            ...prev,
+            time: Number(e.target.value)
+        }))        
         saveSettings()
     }
 
+    
+
     function changeShortBreak(e){
-        setShortBreakTime(Number(e.target.value))
+        setSettings(prev => ({
+            ...prev,
+            shortBreakTime: Number(e.target.value)
+        }))
+        
         saveSettings()
     }
 
     function changeLongBreak(e){
-        setLongBreakTime(Number(e.target.value))
+        setSettings(prev => ({
+            ...prev,
+            longBreakTime: Number(e.target.value)
+        }))
+        
         saveSettings()
     }
 
     function changeCountOfSession(e){
-        setCountOfSessionBeforeLongBreak(Number(e.target.value))
+        setSettings(prev => ({
+            ...prev,
+            countOfSessionBeforeLongBreak: Number(e.target.value)
+        }))
+        
         saveSettings()
     }
 
-    function changeAutoStartBreak(e){
-        setAutoStartBreak(e.target.checked)
+    function changeAutoStartBreak(){      
+        setSettings(prev => ({
+            ...prev,
+            autoStartBreak: !prev.autoStartBreak
+        }))  
+        
+        saveSettings()
+        
+    }
+
+    function changeAutoStartFocus(){
+        setSettings(prev => ({
+            ...prev,
+            autoStartFocus: !prev.autoStartFocus
+        }))  
+        
         saveSettings()
     }
 
-    function changeAutoStartFocus(e){
-        setAutoStartFocus(e.target.checked)
-        saveSettings()
-    }
+    useEffect(()=>{
+        localStorage.setItem('settings', JSON.stringify(settings))
+    }, [settings])
+
+
     return (
         <div className='settings'>
             <div>Настройки</div>
-            <div>Длительность (секунды sec)</div>
+            <div>Длительность (секунды)</div>
             
             <div className="duration">
                 <div>
                     <div>Фокус</div>
-                    <input type="number" value={time} onChange={changeTime}/>
+                    <input className='duration__time' type="number" value={settings.time} onChange={changeTime}/>
                 </div>
                 <div>
                     <div>Перерыв</div>
-                    <input type="number" value={shortBreakTime} onChange={changeShortBreak}/>
+                    <input className='duration__short-break' type="number" value={settings.shortBreakTime} onChange={changeShortBreak}/>
                 </div>
                 <div>
                     <div>Длинный</div>
-                    <input type="number" value={longBreakTime} onChange={changeLongBreak}/>
+                    <input className='duration__long-break' type="number" value={settings.longBreakTime} onChange={changeLongBreak}/>
                 </div>
             </div>
 
             <div className='count-of-session'>
                 <div>Сессий до длинного перерыва</div>
-                <input type="number" value={countOfSessionBeforeLongBreak} onChange={changeCountOfSession}/>
+                <input className='count-of-session__input' type="number" value={settings.countOfSessionBeforeLongBreak} onChange={changeCountOfSession}/>
             </div>
 
             <div>Автоматизация</div>
-            <div className='automatization'>
+            <div className='automatization count-of-session'>
                 <div>Автостарт перерыва</div>
-                {/* <img src={PrimitiveButton} alt="" /> */}
-                <input type="checkbox"
-                    checked={autoStartBreak}
-                    onChange={changeAutoStartBreak} />
+                <img
+                    src={settings.autoStartBreak ? toggleOn : toggleOff}
+                    alt="переключатель"
+                    onClick={changeAutoStartBreak}
+                    className='toggle'/>
                 
             </div>
-            <div className='automatization'>
+            <div className='automatization count-of-session'>
                 <div>Автостарт фокус-сессии</div>
-                {/* <img src={PrimitiveButton} alt="" /> */}
-                <input type="checkbox"
-                    checked={autoStartFocus}
-                    onChange={changeAutoStartFocus} />
+                <img
+                    src={settings.autoStartFocus ? toggleOn : toggleOff}
+                    alt="переключатель"
+                    onClick={changeAutoStartFocus}
+                    className='toggle'/>
+              
                 
             </div>
 

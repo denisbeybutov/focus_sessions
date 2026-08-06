@@ -12,21 +12,41 @@ import Settings from '../Settings/Settings'
 // export const time = 7
 // export const shortBreakTime = 3
 // export const longBreakTime = 5
-export const countOfSessionBeforeLongBreak = 4
+// export const countOfSessionBeforeLongBreak = 4
 
 export default function Navigation(){
-    const [autoStartBreak, setAutoStartBreak] = useState(false)
-    const [autoStartFocus, setAutoStartFocus] = useState(false)
 
-    const [shortBreakTime, setShortBreakTime] = useState(3)
-    const [longBreakTime, setLongBreakTime] = useState(5)
-    const [countOfSessionBeforeLongBreak, setCountOfSessionBeforeLongBreak] = useState(4)
+    const [settings, setSettings] = useState(()=>{
+        const savedSettings = localStorage.getItem('settings')
 
-    const [time,setTime] = useState(7)
+        return savedSettings
+            ? JSON.parse(savedSettings)
+            : {
+                time: 7,
+                shortBreakTime: 3,
+                longBreakTime: 5,
+                countOfSessionBeforeLongBreak: 4,
+                autoStartBreak: false,
+                autoStartFocus: false,
+            }
+    })
+    // const [autoStartBreak, setAutoStartBreak] = useState(false)
+    // const [autoStartFocus, setAutoStartFocus] = useState(false)
+
+    // const [shortBreakTime, setShortBreakTime] = useState(3)
+    // const [longBreakTime, setLongBreakTime] = useState(5)
+    // const [countOfSessionBeforeLongBreak, setCountOfSessionBeforeLongBreak] = useState(4)
+
+    // const [time,setTime] = useState(()=>{
+    //     const savedTime = localStorage.getItem('time')
+    //     return savedTime 
+    //         ? JSON.parse(savedTime)
+    //         : 7
+    // })
 
     useEffect(()=>{
-        setTimeLeft(time)
-    },[time])
+        setTimeLeft(settings.time)
+    },[settings.time])
 
     const [history, setHistory] = useState(()=> {
         const savedHistory = localStorage.getItem('history')
@@ -36,7 +56,7 @@ export default function Navigation(){
     })
 
     const [selectedTaskId, setSelectedTaskId] = useState(null)
-    const [timeLeft, setTimeLeft] = useState(time)
+    const [timeLeft, setTimeLeft] = useState(settings.time)
     const [isRunning, setIsRunning] = useState(false)
     const [phase, setPhase] = useState('focus')
 
@@ -209,21 +229,25 @@ export default function Navigation(){
                 selectedTaskId={selectedTaskId}
                 setSelectedTaskId={setSelectedTaskId}
                 phase={phase}
-                time={time}
+                settings={settings}
 
                 />}
             {activeTab === 3 && <Statistics tasks={tasks} history={history}/>}
-            {activeTab === 4 && <Settings time={time} setTime={setTime}
-                shortBreakTime={shortBreakTime}
-                setShortBreakTime={setShortBreakTime}
-                longBreakTime={longBreakTime}
-                setLongBreakTime={setLongBreakTime}
-                countOfSessionBeforeLongBreak={countOfSessionBeforeLongBreak}
-                setCountOfSessionBeforeLongBreak={setCountOfSessionBeforeLongBreak}
-                autoStartBreak={autoStartBreak}
-                setAutoStartBreak={setAutoStartBreak}
-                autoStartFocus={autoStartFocus}
-                setAutoStartFocus={setAutoStartFocus}/>}
+            {activeTab === 4 && <Settings 
+                settings={settings}
+                setSettings={setSettings}
+                // time={time} setTime={setTime}
+                // shortBreakTime={shortBreakTime}
+                // setShortBreakTime={setShortBreakTime}
+                // longBreakTime={longBreakTime}
+                // setLongBreakTime={setLongBreakTime}
+                // countOfSessionBeforeLongBreak={countOfSessionBeforeLongBreak}
+                // setCountOfSessionBeforeLongBreak={setCountOfSessionBeforeLongBreak}
+                // autoStartBreak={autoStartBreak}
+                // setAutoStartBreak={setAutoStartBreak}
+                // autoStartFocus={autoStartFocus}
+                // setAutoStartFocus={setAutoStartFocus}
+            />}
         </div>
     )
 }

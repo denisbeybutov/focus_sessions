@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react'
 import './Focus.css'
+import playIcon from '../../icons/play.svg'
+import resetIcon from '../../icons/reset.svg'
+import pauseIcon from '../../icons/pause.svg'
 
 
-export default function Focus({tasks, setTasks, timeLeft, setTimeLeft, isRunning, setIsRunning, selectedTaskId, setSelectedTaskId, phase, time}){
+
+export default function Focus({tasks, setTasks, timeLeft, setTimeLeft, isRunning, setIsRunning, selectedTaskId, setSelectedTaskId, phase, settings}){
     
 
     function handleTaskChange(e){
         setSelectedTaskId(Number(e.target.value))
-        setTimeLeft(time)
+        setTimeLeft(settings.time)
     }
 
     const selectedTask = tasks.find(
@@ -16,7 +20,7 @@ export default function Focus({tasks, setTasks, timeLeft, setTimeLeft, isRunning
 
     function timerReset(){
         setIsRunning(false)
-        setTimeLeft(time)
+        setTimeLeft(settings.time)
     }
 
     function normalizeTimer(seconds){
@@ -50,7 +54,7 @@ export default function Focus({tasks, setTasks, timeLeft, setTimeLeft, isRunning
             {selectedTask && (
                 <>
                     <div>Текущая задача: {selectedTask.title}</div>
-                    <div>Описание: {selectedTask.description}</div>
+                    <div className='selected__description'>Описание: {selectedTask.description}</div>
                 </>
             )}
             
@@ -66,18 +70,28 @@ export default function Focus({tasks, setTasks, timeLeft, setTimeLeft, isRunning
                 <button
                     onClick={()=>setIsRunning(prev => !prev)}
                     disabled={!selectedTaskId}
-                    className='button'
+                    className='button black-button focus__start'
                 >
-                    {isRunning ? 'Пауза' : 'Старт'}
+                    {isRunning 
+                        ? (
+                            <div className='focus__start-text'>
+                                <img src={pauseIcon}/> Пауза
+                            </div>
+                        )
+                        : (
+                        <div className='focus__start-text'>
+                             <img src={playIcon} alt="" /> Старт
+                        </div>    
+                    )}
                 </button>
                 <button
                     onClick={timerReset}
-                    className='button'
+                    className='button focus__reset'
                 >
-                    Сброс
+                    <img src={resetIcon}/>
                 </button>
             </div>
-            <div>Сессий завершено: {selectedTask?.sessionsCompleted}</div>
+            <div className='sessions-end'>Сессий завершено: {selectedTask?.sessionsCompleted || 0}</div>
         </div>
     )
 }

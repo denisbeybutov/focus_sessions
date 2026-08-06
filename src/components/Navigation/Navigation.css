@@ -30,6 +30,7 @@
     border: 3px solid #ECECF0;
     border-radius: 14px;
     height: 35px;
+    width: 80%;
 }
 
 .tabs__item {
@@ -40,7 +41,7 @@
     display: flex;
     justify-content: center;
     align-items:  center;
-    width: 100px;
+    width: 25%;
 }
 
 .tabs__item:hover{

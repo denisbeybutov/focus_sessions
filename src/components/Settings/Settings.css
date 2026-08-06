@@ -12,12 +12,40 @@
 
 .count-of-session{
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    height: 60px;
+    border-radius: 10px;
+    border: 1px solid #b0b0b1;
+    padding: 0 10px;
 }
 
 .automatization{
     display: flex;
     justify-content: space-between;
     background-color: white;
-    padding: 5px;
-    
+    padding: 0 10px;
+    height: 45px;
+}
+
+.duration__time,
+.duration__short-break,
+.duration__long-break,
+.count-of-session__input{
+    background-color: #F3F3F5;
+    border: none;
+    width: 150px;
+    height: 30px;
+    border-radius: 8px;
+    padding: 4px 12px;
+    outline: none;
+}
+
+.count-of-session__input{
+    width: 80px;
+}
+
+.toggle {
+    cursor: pointer;
 }
