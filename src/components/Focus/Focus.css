@@ -1,0 +1,67 @@
+.focus{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.focus__timer {
+    font-size: 96px;
+}
+
+.focus__select{
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 5px ;
+    border-radius: 5px;
+    background-color: transparent;
+    color: rgb(0, 0, 0,.5);
+    /* appearance: none; */
+    /* width: 150px; */
+}
+
+.focus__buttons{
+    display: flex;
+    gap: 10px;
+    
+}
+
+.black-button{
+    background-color: black;
+    color:white;
+}
+
+.focus__start{
+    border-radius: 7px;
+    width: 100px;
+    height: 40px;
+    font-size: 15px;
+}
+
+.focus__start-text{
+    display: flex;
+    gap: 5px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.focus__reset{
+    width: 50px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.sessions-end{
+    margin-top: 20px;
+    color: rgb(0, 0, 0,.5);
+}
+
+.selected__description{
+    color: rgb(0, 0, 0,.5);
+}
